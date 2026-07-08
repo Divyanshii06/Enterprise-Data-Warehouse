@@ -1,0 +1,24 @@
+name: 'enterprise_elt_pipeline'
+version: '1.0.0'
+config-version: 2
+
+profile: 'enterprise_elt_pipeline'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+analysis-paths: ["analysis"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  enterprise_elt_pipeline:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
